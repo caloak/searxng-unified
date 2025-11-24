@@ -1,0 +1,16 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+
+    # Expose SearXNG on http://127.0.0.1:8899
+    ports:
+      - "127.0.0.1:8899:8080"
+
+    # No custom settings.yml for now – use SearXNG's built-in defaults
+    # volumes:
+    #   - ./settings.yml:/etc/searxng/settings.yml:ro
+
+    environment:
+      - SEARXNG_BASE_URL=http://127.0.0.1:8899/
+      - SEARXNG_GENERAL__DEBUG=false
